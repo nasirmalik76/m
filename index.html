@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>geeks</title>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+    <link rel="stylesheet" href="mystyle.css">
+    <script src="java/myjava.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* ===== Header Layout ===== */
+        body {
+            margin: 0;
+             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+            background: rgb(232, 255, 253);
+            /*display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;*/
+        }
+        header {
+            display: flex;
+            background: white;
+            padding: 1px 1px;
+            color: rgb(182, 177, 177);
+            justify-content: center;
+            align-items: center;
+            border: 1px  solid rgb(240, 240, 240);
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            z-index: 1000;
+        }
+        /* ===== Logo ===== */
+        .logo {
+            font-size: 1px;
+            font-weight: bold;
+        }
+
+        /* ===== Left Section (Logo + Search) ===== */
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ===== Search Bar ===== */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 2px 2px;
+            border: 2px solid #aed2b8;
+        }
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 2px 4.5px;
+            border-radius: 20px;
+            background: transparent;
+        }
+        .search-bar button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #search-icon1{
+          color: rgb(189, 187, 187);
+        }
+        .first-search-icon{
+order: -1; 
+        }
+        /* ===== Navigation Menu ===== */
+        .nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu ul li {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-menu ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  padding: 2px 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 5px solid transparent; /* line initially hidden */
+}
+
+/* Hover line green like GFG */
+.nav-menu ul li:hover > a {
+  color: #0a9c50; /* GFG green text */
+ /* border-bottom: 2px solid #0a9c50; *//* Green underline appears */
+}
+
+/* Dropdown style */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 8px 15px;
+  color: #333;
+  text-decoration: none;
+}
+
+.dropdown li a:hover {
+  background-color: #f3f3f3;
+}
+
+/* Show dropdown on hover */
+.nav-menu ul li:hover > .dropdown {
+  display: block;
+}
+
+/* SVG arrow animation */
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.nav-menu ul li:hover .arrow-icon {
+  transform: rotate(180deg);
+}
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu ul li {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-menu ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  padding: 10px 15px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 2px solid transparent;
+}
+/*.nav-menu ul li:hover > a {
+ /* color: #0a9c50;
+  border-bottom: 2px solid #0a9c50;
+}*/
+
+/* Dropdown menu */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  min-width: 220px;
+}
+
+.dropdown li a {
+  display: block;
+  padding: 8px 15px;
+  color: #333;
+  text-decoration: none;
+  font-weight: normal;
+}
+
+.dropdown li a:hover {
+  background-color: #f3f3f3;
+}
+
+/* Show dropdown when hover */
+.nav-menu ul li:hover > .dropdown {
+  display: block;
+}
+
+/* Arrow rotation */
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.nav-menu ul li:hover .arrow-icon {
+  transform: rotate(180deg);
+}
+
+        /* ===== Dropdown Styles ===== */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background:white;
+            display: none;
+            min-width: 200px;
+            border-radius: 5px;
+            padding: 5px 0;
+            z-index: 100;
+            list-style: none;
+        }
+        .dropdown li {
+            position: relative;
+        }
+        .dropdown li a {
+            padding: 10px 15px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dropdown li a:hover {
+            background: #f5f2f2;
+        }
+        
+        /* ===== Sub-dropdown Styles ===== */
+        .sub-dropdown {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            display: none;
+            min-width: 200px;
+            border-radius: 5px;
+            padding: 5px 0;
+            z-index: 100;
+        }
+        
+        /* ===== Show dropdown on hover ===== */
+        .nav-menu ul li:hover > .dropdown {
+            display: block;
+        }
+        .dropdown li:hover > .sub-dropdown {
+            display: block;
+        }
+        
+        /* ===== User Action Button ===== */
+        .user-action {
+            margin-left: 15px;
+        }
+        
+        /* Fix for list markers */
+        .nav-menu ul li::marker {
+            display: none;
+        }
+        .secondnav{
+            border: none;
+            background: white;
+        }
+        .secondnav a{
+            font-size: 12px;
+            color: #383030;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="left-header">
+                <img src="https://media.geeksforgeeks.org/gfg-gg-logo.svg" alt="">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button class="first-search-icon">
+                      <svg id="search-icon1" xmlns="http://www.w3.org/2000/svg" width="25" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></button>
+                </div>
+            </div>
+            <nav class="nav-menu">
+              <!----------------Tutorials-->
+  <ul>
+    <li>
+      <a href="#">
+        Tutorials
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="25" fill="none" stroke="currentColor"
+          stroke-width="4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="arrow-icon">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+      <ul class="dropdown">
+        <li><a href="#">Python</a></li>
+        <li><a href="#">Java</a></li>
+        <li><a href="#">DSA          </a></li>
+        <li><a href="#">ML & Data Science</a></li>
+        <li><a href="#">Interview Corner</a></li>
+        <li><a href="#">Programming Languages</a></li>
+        <li><a href="#">Web Development</a></li>
+        <li><a href="#">CS Subjects</a></li>
+        <li><a href="#">DevOps</a></li>
+        <li><a href="#">Software and Tools</a></li>
+        <li><a href="#">School Learning</a></li>
+        <li><a href="#">Practice Coding Problems</a></li>
+      </ul>
+    </li>
+  </ul>
+
+
+               <!--------Courses ▾----------->
+               <ul>
+ <li>
+      <a href="#">
+        Courses
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="25" fill="none" stroke="currentColor"
+          stroke-width="4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="arrow-icon">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+
+      <ul class="dropdown">
+        <li><a href="#">DSA / Placements</a></li>
+        <li><a href="#">ML & Data Science</a></li>
+        <li><a href="#">Development</a></li>
+        <li><a href="#">Cloud / DevOps</a></li>
+        <li><a href="#">Programming Languages</a></li>
+        <li><a href="#">All Courses</a></li>
+      </ul>
+    </li>
+  </ul>
+               </ul>
+  <!-----Tracks ▾---->
+  <ul>
+    <li>
+      <a href="#">
+        Tracks
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="25" fill="none"
+          stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+
+      <ul class="dropdown">
+        <li>
+          <a href="#">
+            Languages
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+              stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">Python</a></li>
+            <li><a href="#">C</a></li>
+            <li><a href="#">C++</a></li>
+            <li><a href="#">Java</a></li>
+            <li><a href="#">Advanced Java</a></li>
+            <li><a href="#">SQL</a></li>
+            <li><a href="#">JavaScript</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">
+            Interview Preparation
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">GFG 160</a></li>
+            <li><a href="#">GFG 360</a></li>
+            <li><a href="#">System Design</a></li>
+            <li><a href="#">Core Subjects</a></li>
+            <li><a href="#">Interview Questions</a></li>
+            <li><a href="#">Interview Puzzles</a></li>
+            <li><a href="#">Aptitude and Reasoning</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">
+            Data Science
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">Python</a></li>
+            <li><a href="#">Data Analytics</a></li>
+            <li><a href="#">Complete Data Science</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">
+            Dev Skills
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">Fullstack Web Dev</a></li>
+            <li><a href="#">DevOps</a></li>
+            <li><a href="#">Software Testing</a></li>
+            <li><a href="#">Cybersecurity</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">
+            Tools
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">Computer Fundamentals</a></li>
+            <li><a href="#">AI Tools</a></li>
+            <li><a href="#">MS Excel & Google Sheets</a></li>
+            <li><a href="#">MS Word & Docs</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">
+            Maths
+            <svg class="arrow-icon-small" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <ul class="sub-dropdown">
+            <li><a href="#">Maths For Computer Science</a></li>
+            <li><a href="#">Engineering Mathematics</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  
+            </nav>
+           <button id="brightnessBtn">🌙</button>
+            <div class="user-action">
+                <button type="button" class="btn btn-dark">Sign in</button>
+            </div>
+        </div>
+    </header>
+    <div class="maincontainner">
+        <div class="secondnav">
+            <nav>
+                <ul>
+ <li><a href="#">DSA</a></li>
+                <li><a href="#">Prectice problems</a></li>
+                            <li><a href="#">C</a></li>
+                            <li><a href="#">C ++</a></li>
+                            <li><a href="#">Java</a></li>
+                            <li><a href="#">Python</a></li>
+                            <li><a href="#">Javascript</a></li>
+                            <li><a href="#">Data Science</a></li>
+                            <li><a href="#"> Machine Learning</a></li>
+                            <li><a href="#">Courses</a></li>
+                            <li><a href="#">Linux </a></li>
+                            <li><a href="#">Dev Ops</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="headingandother">
+        <div class="heading1">
+<h1>Hello, What Do You Want To Learn?</h1>
+        </div>
+    </div>
+<div class="search-container">
+    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <input type="text" id="searchBox" placeholder="">
+</div>
+<div class="btn-box">
+    <button class="a">21 MERN Projects</button>
+     <button id="b">Master DS & ML</button>
+      <button class="c">Master Dev Ops</button>
+</div>
+<div class="headin2">
+    <h3>Explore</h3>
+</div>
+<!---------CONTAINNER BOX------------->
+<div class="container">
+  <div class="box box1">
+    <h2 class="box-h">Data Structure and Algorithms</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+
+  <div class="box box2">
+  <h2 class="box-h">Web Development </h2>  
+   <button class="bxbtn">View more →</button>
+  </div>
+
+  <div class="box box3">
+ <h2 class="box-h">AI ML & Data Science</h2>
+       <button class="bxbtn">View more →</button>
+    </div>
+  <div class="box box4">
+     <h2 class="box-h">Machine Learning</h2>
+      <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box5">
+ <h2 class="box-h">Python</h2>
+       <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box6">
+<h2 class="box-h">Java</h2>
+      <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box7">
+<h2 class="box-h">System Design</h2>
+ <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box8">
+<h2 class="box-h">DevOps</h2>
+ <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box9">
+    <h2 class="box-h">Programming Languages</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box10">
+    <h2 class="box-h">CS Subjects</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box11">
+<h2 class="box-h">Practice DSA</h2>
+ <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box12">
+    <h2 class="box-h">Interview Preparation</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box13">
+    <h2 class="box-h">Databases Software</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+  <div class="box box14">
+    <h2 class="box-h">Software and Tools</h2>
+     <button class="bxbtn">View more →</button>
+  </div>
+</div>
+<!-----------------lengthbox--------------->
+  <div class="lengthbox">
+    <div class="centerbox">
+ <h4 class="boxheading">Intrested in advertising with us</h4>
+    <a href="#" class="btn2">Get in touch</a>
+    </div>
+  </div>
+  <div class="courses">
+    <h3 class="heading3">Courses</h3>
+    <a href="#" class="btn3">View ALL</a>
+  </div>
+  <section class="all-carts">
+    <!-----------CART1-->
+    <div class="cart">
+<div class="cart1">
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20251010124253058806/generative-ai-training-program-.webp" alt="" style="width:310px;  height: 150px; ">
+                <h4 class="heading4">Generative AI Training<br> Program - Live</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="" >
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>  
+</div>
+    
+<!----------CAART 2------------->
+<div class="cart">
+<div class="cart1">
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250929101624249259/tech_interview.webp"  alt="" style="width:310px; height: 150px;">
+        <h4 class="heading4">Tech Interview 101:DSA to<br> System Design for Working...</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="">
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>  
+</div>
+<!----------CAART 3-------------> 
+<div class="cart">
+<div class="cart1">
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20251010150912414424/fullstackdevelopment.webp" alt="" style="width:310px ; height: 150px;">
+        <h4 class="heading4">MERN Full Stack<br> Development - Live</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="">
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>  
+</div>
+<!----------CART 4----------->
+<div class="cart">
+<div class="cart1">
+        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250929101149860453/devops_engineering.webp" alt="" style="width: 310px; height: 150px;">
+        <h4 class="heading4">DevOps Engineering :<br> Planning to Production-...</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="">
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>  
+
+</div>
+
+<!------------CART 5---------->
+<div class="cart">
+    <div class="cart1">
+        <img src="https://media.geeksforgeeks.org/img-practice/prod/courses/221/Web/Content/cpp_1723009538.webp" alt="" style="width: 310px; height: 150px;">
+        <h4 class="heading4">C++ Programming - Self Paced</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="">
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>  
+</div>
+<!-----------CART6--------------->
+<div class="cart">
+<div class="cart1">
+        <img src="https://media.geeksforgeeks.org/img-practice/prod/courses/270/Web/Content/CourseJavaProgrammin_1716371938.webp" alt="" style="width: 310px; height: 150px;">
+        <h4 class="heading4">Java Programming - Self Paced</h4>
+    </div>
+    <div class="signal-container">
+        <div class="signal-bars">
+            <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+        </div>
+        <p class="signal-text">Beginner to Advanced</p>
+    </div>
+<div class="chartlinecontainer">
+    <div class="charticon2">
+<img src="https://media.geeksforgeeks.org/img-practice/Interested(1)-1669185704.svg" alt="">
+<p class="text-level">
+20k+ interested Geeks
+</p>
+<a href="#" class="btn3">Explore now</a>
+    </div>
+</div>        
+</div>              
+  </section>
+  <div class="lastboxcontainer">
+    <h2 class="lastheading">Must Explore</h2>
+    <div class="lastboxes">
+        <div class="b">
+           <h3 class="boxheading">Trending Now</h3> 
+           <a href="#" class="lasticon">→</a>
+        </div>
+        <div class="b">
+            <h3 class="boxheading">Watch Videos</h3>
+            <a href="#" class="lasticon">→</a>
+        </div>
+        <div class="b">
+            <h3 class="boxheading">GFG Coding Contest</h3>
+             <a href="#" class="lasticon">→</a>
+        </div>
+        <div class="b">
+            <h3 class="boxheading">Advertise with Us</h3> 
+             <a href="#" class="lasticon">→</a>
+        </div>
+    </div>
+  </div>
+<!-------UPDATE FOOTER---------------->
+<footer class="footer">
+  <div class="footer-main">
+    <!-- LEFT SIDE -->
+    <div class="footer-left">
+      <img src="https://media.geeksforgeeks.org/auth-dashboard-uploads/gfgFooterLogo.png" alt="GFG Logo" class="footer-logo">
+
+      <div class="footer-address">
+        <p><strong>Corporate & Communications Address:</strong><br>
+        A-143, 7th Floor, Sovereign Corporate Tower,<br>
+        Sector-136, Noida, Uttar Pradesh (201305)
+        </p>
+        <p><strong>Registered Address:</strong><br>
+        K 061, Tower K, Gulshan Vivante Apartment,<br>
+        Sector 137, Noida, Gautam Buddh Nagar, Uttar Pradesh, 201305
+        </p>
+      </div>
+
+      <div class="sociolicons">
+         <a href="https://www.linkedin.com/" class="sc-btn" target="_blank" rel="noopener" aria-label="Visit LinkedIn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="5" fill="#0A66C2"/>
+    <path fill="#fff" d="M6.5 8.5h2.5v9H6.5v-9zM7.8 6.5a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm3.7 2h2.4v1.2h.03c.33-.63 1.13-1.29 2.34-1.29 2.5 0 2.96 1.57 2.96 3.6v4.9h-2.5v-4.35c0-1.04-.02-2.38-1.45-2.38-1.46 0-1.68 1.14-1.68 2.31v4.42h-2.5v-9z"/>
+  </svg>
+</a>
+           <!---------------- Facebook ------------------>
+          <a href="https://www.facebook.com" class="sc-btn" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#1877F2" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35C.6 0 0 .6 0 1.342v21.316C0 23.4.6 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.894-4.788 4.66-4.788 1.325 0 2.463.1 2.795.144v3.24h-1.92c-1.507 0-1.8.717-1.8 1.767v2.316h3.6l-.468 3.622h-3.132V24h6.145C23.4 24 24 23.4 24 22.658V1.342C24 .6 23.4 0 22.675 0z"/>
+            </svg>
+          </a>
+          <!---------------- Instagram -------------->
+          <a class="sc-btn" href="#" target="_blank" rel="noopener" aria-label="Open Instagram">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <defs>
+      <linearGradient id="ig-grad2" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#f58529"/>
+        <stop offset="50%" stop-color="#dd2a7b"/>
+        <stop offset="100%" stop-color="#8134af"/>
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad2)"/>
+    <circle cx="12" cy="11" r="3" fill="#fff"/>
+    <circle cx="12" cy="11" r="1.7" fill="url(#ig-grad2)"/>
+    <circle cx="17.4" cy="6.6" r="0.8" fill="#fff"/>
+  </svg>
+</a>
+        <!-- X ----------------->
+       <a href="https://x.com" class="sc-btn" target="_blank" aria-label="Visit X">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.36 2H21.6l-7.43 8.51L22 22h-4.93l-5.27-6.85L5.7 22H2.4l7.9-9.04L2 2h5.07l4.73 6.3L18.36 2zM17.52 20h1.36L8.63 4h-1.4l10.29 16z"/>
+  </svg>
+</a>
+
+          <!-- YouTube --------------->
+         <a href="https://www.youtube.com" class="sc-btn" target="_blank" aria-label="Visit YouTube">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.615 3.184c1.387.37 2.357 1.38 2.742 2.742C23 7.66 23 12 23 12s0 4.34-.643 6.074c-.385 1.362-1.355 2.372-2.742 2.742C17.863 21.5 12 21.5 12 21.5s-5.863 0-7.615-.684c-1.387-.37-2.357-1.38-2.742-2.742C1 16.34 1 12 1 12s0-4.34.643-6.074c.385-1.362 1.355-2.372 2.742-2.742C6.137 2.5 12 2.5 12 2.5s5.863 0 7.615.684zM10 8.5v7l6-3.5-6-3.5z"/>
+  </svg>
+</a>
+      </div>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="footer-right">
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Legal</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Advertise with us</a>
+          <a href="#">GFG Corporate Solution</a>
+          <a href="#">Campus Training Program</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#">POTD</a>
+        <a href="#">Job-A-Thon</a>
+        <a href="#">Blogs</a>
+        <a href="#">Nation Skill Up</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Tutorials</h4>
+        <li><a href="#">Programming Languages</a></li>
+          <a href="#">DSA</a>
+          <a href="#">Web Technology</a>
+          <a href="#">AI, ML & Data Science</a>
+          <a href="#">DevOps</a>
+          <a href="#">CS Core Subjects</a>
+          <a href="#">Interview Preparation</a>
+          <a href="#">Software and Tools</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Courses</h4>
+        <a href="#">IBM Certification</a>
+          <a href="#">DSA and Placements</a>
+          <a href="#">Web Development</a>
+          <a href="#">Programming Languages</a>
+          <a href="#">DevOps & Cloud</a>
+          <a href="#">GATE</a>
+          <a href="#">Trending Technologies</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Videos</h4>
+        <a href="#">DSA</a>
+          <a href="#">Python</a>
+          <a href="#">Java</a>
+          <a href="#">C++</a>
+          <a href="#">Web Development</a>
+          <a href="#">Data Science</a>
+           <a href="#">CS Subjects</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Preparation Corner</h4>
+         <a href="#">Interview Corner</a>
+          <a href="#">Aptitude</a>
+          <a href="#">Puzzles</a>
+          <a href="#">GfG 160</a>
+          <a href="#">System Design</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© GeeksforGeeks | Sanchhaya Education Private Limited | All rights reserved</p>
+  </div>
+</footer>
+</body>
+</html>
